@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submissions - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Form Submissions</h1>
+            </div>
+            <div class="content-area">
+                <div class="data-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="8" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Submission Details</h2><button class="modal-close" onclick="closeModal('viewModal')">✕</button>
+            </div>
+            <div class="modal-body" id="viewBody"></div>
+            <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('viewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) loadItems();
+        async function loadItems() {
+            const items = await apiGet('/api/forms');
+            const tbody = document.getElementById('tableBody');
+            if (!items || !items.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><div class="icon">📬</div><p>No form submissions yet</p></td></tr>'; return; }
+            tbody.innerHTML = items.map(f => `<tr>
+    <td><strong>${f.name || '-'}</strong></td><td>${f.phone || '-'}</td><td>${f.email || '-'}</td>
+    <td>${f.form_type}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${f.message || '-'}</td>
+    <td>${statusBadge(f.status)}</td><td>${formatDate(f.created_at)}</td>
+    <td class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="viewItem('${f._id}')">View</button>
+      <button class="btn btn-sm ${f.status === 'new' ? 'btn-success' : 'btn-ghost'}" onclick="markRead('${f._id}')">${f.status === 'new' ? 'Mark Read' : 'Read'}</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteItem('${f._id}')">Delete</button>
+    </td>
+  </tr>`).join('');
+        }
+        function viewItem(id) {
+            apiGet('/api/forms').then(items => {
+                const f = items.find(i => i._id === id); if (!f) return;
+                document.getElementById('viewBody').innerHTML = `
+      <div class="form-group"><label>Name</label><p>${f.name}</p></div>
+      <div class="form-group"><label>Phone</label><p>${f.phone || '-'}</p></div>
+      <div class="form-group"><label>Email</label><p>${f.email || '-'}</p></div>
+      <div class="form-group"><label>Type</label><p>${f.form_type}</p></div>
+      <div class="form-group"><label>Message</label><p style="white-space:pre-wrap">${f.message}</p></div>
+      <div class="form-group"><label>Received</label><p>${formatDate(f.created_at)}</p></div>`;
+                openModal('viewModal');
+                if (f.status === 'new') markRead(id);
+            });
+        }
+        async function markRead(id) { await apiPut('/api/forms/' + id, { status: 'read' }); showToast('Marked as read'); loadItems(); }
+        async function deleteItem(id) { if (!confirm('Delete this submission?')) return; await apiDelete('/api/forms/' + id); showToast('Deleted', 'info'); loadItems(); }
+    </script>
+</body>
+
+</html>

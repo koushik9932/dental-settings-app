@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Posts - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Blog Posts</h1>
+                <div class="topbar-actions"><button class="btn btn-primary" onclick="openCreateModal()">+ New
+                        Post</button></div>
+            </div>
+            <div class="content-area">
+                <div class="data-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="editModal">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header">
+                <h2 id="modalTitle">New Post</h2><button class="modal-close"
+                    onclick="closeModal('editModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label>Title</label><input type="text" id="editTitle"
+                        oninput="document.getElementById('editSlug').value=slugify(this.value)"></div>
+                <div class="form-group"><label>Slug</label><input type="text" id="editSlug"></div>
+                <div class="form-group"><label>Content</label><textarea id="editContent" rows="12"></textarea></div>
+                <div class="form-group"><label>Excerpt</label><textarea id="editExcerpt" rows="2"></textarea></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group"><label>Category</label><input type="text" id="editCategory"
+                            placeholder="e.g. Dental Tips"></div>
+                    <div class="form-group"><label>Tags (comma separated)</label><input type="text" id="editTags"
+                            placeholder="e.g. dental,health"></div>
+                </div>
+                <div class="form-group"><label>Meta Title</label><input type="text" id="editMetaTitle"></div>
+                <div class="form-group"><label>Meta Description</label><textarea id="editMetaDesc" rows="2"></textarea>
+                </div>
+                <div class="form-group"><label>Status</label><select id="editStatus">
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                    </select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-ghost"
+                    onclick="closeModal('editModal')">Cancel</button><button class="btn btn-primary"
+                    onclick="saveItem()">Save</button></div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) loadItems();
+        async function loadItems() {
+            const items = await apiGet('/api/posts');
+            const tbody = document.getElementById('tableBody');
+            if (!items || !items.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><div class="icon">📝</div><p>No posts yet</p></td></tr>'; return; }
+            tbody.innerHTML = items.map(p => `<tr>
+    <td><strong>${p.title}</strong><br><small style="color:var(--admin-text-dim)">/${p.slug}</small></td>
+    <td>${p.category || '-'}</td><td>${statusBadge(p.status)}</td><td>${formatDate(p.created_at)}</td>
+    <td class="actions"><button class="btn btn-ghost btn-sm" onclick="editItem('${p._id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('${p._id}')">Delete</button></td>
+  </tr>`).join('');
+        }
+        function openCreateModal() {
+            document.getElementById('modalTitle').textContent = 'New Post';
+            ['editId', 'editTitle', 'editSlug', 'editContent', 'editExcerpt', 'editCategory', 'editTags', 'editMetaTitle', 'editMetaDesc'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('editStatus').value = 'draft';
+            openModal('editModal');
+        }
+        async function editItem(id) {
+            const item = await apiGet('/api/posts/' + id);
+            if (!item) return;
+            document.getElementById('modalTitle').textContent = 'Edit Post';
+            document.getElementById('editId').value = item.id;
+            document.getElementById('editTitle').value = item.title;
+            document.getElementById('editSlug').value = item.slug;
+            document.getElementById('editContent').value = item.content;
+            document.getElementById('editExcerpt').value = item.excerpt;
+            document.getElementById('editCategory').value = item.category;
+            document.getElementById('editTags').value = item.tags;
+            document.getElementById('editMetaTitle').value = item.meta_title;
+            document.getElementById('editMetaDesc').value = item.meta_description;
+            document.getElementById('editStatus').value = item.status;
+            openModal('editModal');
+        }
+        async function saveItem() {
+            const id = document.getElementById('editId').value;
+            const data = { title: document.getElementById('editTitle').value, slug: document.getElementById('editSlug').value, content: document.getElementById('editContent').value, excerpt: document.getElementById('editExcerpt').value, category: document.getElementById('editCategory').value, tags: document.getElementById('editTags').value, meta_title: document.getElementById('editMetaTitle').value, meta_description: document.getElementById('editMetaDesc').value, status: document.getElementById('editStatus').value };
+            if (id) { await apiPut('/api/posts/' + id, data); showToast('Post updated'); }
+            else { await apiPost('/api/posts', data); showToast('Post created'); }
+            closeModal('editModal'); loadItems();
+        }
+        async function deleteItem(id) { if (!confirm('Delete this post?')) return; await apiDelete('/api/posts/' + id); showToast('Post deleted', 'info'); loadItems(); }
+    </script>
+</body>
+
+</html>

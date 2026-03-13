@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Testimonials</h1>
+                <div class="topbar-actions"><button class="btn btn-primary" onclick="openCreateModal()">+ Add
+                        Testimonial</button></div>
+            </div>
+            <div class="content-area">
+                <div class="data-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Rating</th>
+                                <th>Review</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Testimonial</h2><button class="modal-close"
+                    onclick="closeModal('editModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label>Patient Name</label><input type="text" id="editName"></div>
+                <div class="form-group"><label>Rating (1-5)</label><select id="editRating">
+                        <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                        <option value="4">⭐⭐⭐⭐ (4)</option>
+                        <option value="3">⭐⭐⭐ (3)</option>
+                        <option value="2">⭐⭐ (2)</option>
+                        <option value="1">⭐ (1)</option>
+                    </select></div>
+                <div class="form-group"><label>Review Text</label><textarea id="editText" rows="4"></textarea></div>
+                <div class="form-group"><label>Status</label><select id="editStatus">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-ghost"
+                    onclick="closeModal('editModal')">Cancel</button><button class="btn btn-primary"
+                    onclick="saveItem()">Save</button></div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) loadItems();
+        async function loadItems() {
+            const items = await apiGet('/api/testimonials');
+            const tbody = document.getElementById('tableBody');
+            if (!items || !items.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><div class="icon">⭐</div><p>No testimonials yet</p></td></tr>'; return; }
+            tbody.innerHTML = items.map(t => `<tr><td><strong>${t.patient_name}</strong></td><td style="color:#f59e0b;">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.text}</td><td>${statusBadge(t.status)}</td><td class="actions"><button class="btn btn-ghost btn-sm" onclick="editItem('${t._id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('${t._id}')">Delete</button></td></tr>`).join('');
+        }
+        function openCreateModal() { document.getElementById('modalTitle').textContent = 'Add Testimonial';['editId', 'editName', 'editText'].forEach(id => document.getElementById(id).value = ''); document.getElementById('editRating').value = '5'; document.getElementById('editStatus').value = 'published'; openModal('editModal'); }
+        async function editItem(id) { const items = await apiGet('/api/testimonials'); const item = items.find(t => t._id === id); if (!item) return; document.getElementById('modalTitle').textContent = 'Edit Testimonial'; document.getElementById('editId').value = item.id; document.getElementById('editName').value = item.patient_name; document.getElementById('editRating').value = item.rating; document.getElementById('editText').value = item.text; document.getElementById('editStatus').value = item.status; openModal('editModal'); }
+        async function saveItem() { const id = document.getElementById('editId').value; const data = { patient_name: document.getElementById('editName').value, rating: parseInt(document.getElementById('editRating').value), text: document.getElementById('editText').value, status: document.getElementById('editStatus').value }; if (id) { await apiPut('/api/testimonials/' + id, data); showToast('Testimonial updated'); } else { await apiPost('/api/testimonials', data); showToast('Testimonial created'); } closeModal('editModal'); loadItems(); }
+        async function deleteItem(id) { if (!confirm('Delete this testimonial?')) return; await apiDelete('/api/testimonials/' + id); showToast('Deleted', 'info'); loadItems(); }
+    </script>
+</body>
+
+</html>

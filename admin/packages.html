@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Packages</h1>
+                <div class="topbar-actions"><button class="btn btn-primary" onclick="openCreateModal()">+ Add
+                        Package</button></div>
+            </div>
+            <div class="content-area">
+                <div class="data-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="4" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Package</h2><button class="modal-close"
+                    onclick="closeModal('editModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label>Package Name</label><input type="text" id="editName"></div>
+                <div class="form-group"><label>Description</label><textarea id="editDesc" rows="3"></textarea></div>
+                <div class="form-group"><label>Price</label><input type="text" id="editPrice" placeholder="e.g. $199">
+                </div>
+                <div class="form-group"><label>Features (one per line)</label><textarea id="editFeatures" rows="5"
+                        placeholder="Feature 1&#10;Feature 2"></textarea></div>
+                <div class="form-group"><label>Status</label><select id="editStatus">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-ghost"
+                    onclick="closeModal('editModal')">Cancel</button><button class="btn btn-primary"
+                    onclick="saveItem()">Save</button></div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) loadItems();
+        async function loadItems() {
+            const items = await apiGet('/api/packages');
+            const tbody = document.getElementById('tableBody');
+            if (!items || !items.length) { tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><div class="icon">📦</div><p>No packages yet</p></td></tr>'; return; }
+            tbody.innerHTML = items.map(p => `<tr><td><strong>${p.name}</strong><br><small style="color:var(--admin-text-dim)">${p.description.substring(0, 60)}...</small></td><td style="color:var(--admin-success);font-weight:700;">${p.price}</td><td>${statusBadge(p.status)}</td><td class="actions"><button class="btn btn-ghost btn-sm" onclick="editItem('${p._id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('${p._id}')">Delete</button></td></tr>`).join('');
+        }
+        function openCreateModal() { document.getElementById('modalTitle').textContent = 'Add Package';['editId', 'editName', 'editDesc', 'editPrice', 'editFeatures'].forEach(id => document.getElementById(id).value = ''); document.getElementById('editStatus').value = 'published'; openModal('editModal'); }
+        async function editItem(id) { const item = await apiGet('/api/packages/' + id); if (!item) return; document.getElementById('modalTitle').textContent = 'Edit Package'; document.getElementById('editId').value = item.id; document.getElementById('editName').value = item.name; document.getElementById('editDesc').value = item.description; document.getElementById('editPrice').value = item.price; try { document.getElementById('editFeatures').value = JSON.parse(item.features).join('\n'); } catch (e) { document.getElementById('editFeatures').value = item.features; } document.getElementById('editStatus').value = item.status; openModal('editModal'); }
+        async function saveItem() { const id = document.getElementById('editId').value; const features = JSON.stringify(document.getElementById('editFeatures').value.split('\n').filter(l => l.trim())); const data = { name: document.getElementById('editName').value, description: document.getElementById('editDesc').value, price: document.getElementById('editPrice').value, features, status: document.getElementById('editStatus').value }; if (id) { await apiPut('/api/packages/' + id, data); showToast('Package updated'); } else { await apiPost('/api/packages', data); showToast('Package created'); } closeModal('editModal'); loadItems(); }
+        async function deleteItem(id) { if (!confirm('Delete this package?')) return; await apiDelete('/api/packages/' + id); showToast('Package deleted', 'info'); loadItems(); }
+    </script>
+</body>
+
+</html>

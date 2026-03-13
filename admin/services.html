@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Services</h1>
+                <div class="topbar-actions"><button class="btn btn-primary" onclick="openCreateModal()">+ Add
+                        Service</button></div>
+            </div>
+            <div class="content-area">
+                <div class="data-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Name</th>
+                                <th>Slug</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Service</h2><button class="modal-close"
+                    onclick="closeModal('editModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label>Service Name</label><input type="text" id="editName"
+                        oninput="document.getElementById('editSlug').value=slugify(this.value)"></div>
+                <div class="form-group"><label>Slug</label><input type="text" id="editSlug"></div>
+                <div class="form-group"><label>Icon (emoji)</label><input type="text" id="editIcon" placeholder="🦷">
+                </div>
+                <div class="form-group"><label>Short Description</label><input type="text" id="editShort"></div>
+                <div class="form-group"><label>Full Content</label><textarea id="editContent" rows="8"></textarea></div>
+                <div class="form-group"><label>Key Points (one per line)</label><textarea id="editKeyPoints" rows="5"
+                        placeholder="Point 1&#10;Point 2&#10;Point 3"></textarea></div>
+                <div class="form-group"><label>Meta Title</label><input type="text" id="editMetaTitle"></div>
+                <div class="form-group"><label>Meta Description</label><textarea id="editMetaDesc" rows="2"></textarea>
+                </div>
+                <div class="form-group"><label>Status</label><select id="editStatus">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-ghost"
+                    onclick="closeModal('editModal')">Cancel</button><button class="btn btn-primary"
+                    onclick="saveItem()">Save</button></div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) loadItems();
+        async function loadItems() {
+            const items = await apiGet('/api/services');
+            const tbody = document.getElementById('tableBody');
+            if (!items || !items.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><div class="icon">🦷</div><p>No services yet</p></td></tr>'; return; }
+            tbody.innerHTML = items.map(s => `<tr>
+    <td>${s.icon}</td><td><strong>${s.name}</strong></td><td style="color:var(--admin-text-dim)">${s.slug}</td>
+    <td>${statusBadge(s.status)}</td>
+    <td class="actions"><button class="btn btn-ghost btn-sm" onclick="editItem('${s._id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('${s._id}')">Delete</button></td>
+  </tr>`).join('');
+        }
+        function openCreateModal() {
+            document.getElementById('modalTitle').textContent = 'Add Service';
+            ['editId', 'editName', 'editSlug', 'editIcon', 'editShort', 'editContent', 'editKeyPoints', 'editMetaTitle', 'editMetaDesc'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('editStatus').value = 'published';
+            openModal('editModal');
+        }
+        async function editItem(id) {
+            const item = await apiGet('/api/services/' + id);
+            if (!item) return;
+            document.getElementById('modalTitle').textContent = 'Edit Service';
+            document.getElementById('editId').value = item.id;
+            document.getElementById('editName').value = item.name;
+            document.getElementById('editSlug').value = item.slug;
+            document.getElementById('editIcon').value = item.icon;
+            document.getElementById('editShort').value = item.short_description;
+            document.getElementById('editContent').value = item.content;
+            try { document.getElementById('editKeyPoints').value = JSON.parse(item.key_points).join('\n'); } catch (e) { document.getElementById('editKeyPoints').value = item.key_points; }
+            document.getElementById('editMetaTitle').value = item.meta_title;
+            document.getElementById('editMetaDesc').value = item.meta_description;
+            document.getElementById('editStatus').value = item.status;
+            openModal('editModal');
+        }
+        async function saveItem() {
+            const id = document.getElementById('editId').value;
+            const kpText = document.getElementById('editKeyPoints').value;
+            const keyPoints = JSON.stringify(kpText.split('\n').filter(l => l.trim()));
+            const data = {
+                name: document.getElementById('editName').value,
+                slug: document.getElementById('editSlug').value,
+                icon: document.getElementById('editIcon').value || '🦷',
+                short_description: document.getElementById('editShort').value,
+                content: document.getElementById('editContent').value,
+                key_points: keyPoints,
+                meta_title: document.getElementById('editMetaTitle').value,
+                meta_description: document.getElementById('editMetaDesc').value,
+                status: document.getElementById('editStatus').value,
+                sort_order: 0
+            };
+            if (id) { await apiPut('/api/services/' + id, data); showToast('Service updated'); }
+            else { await apiPost('/api/services', data); showToast('Service created'); }
+            closeModal('editModal'); loadItems();
+        }
+        async function deleteItem(id) {
+            if (!confirm('Delete this service?')) return;
+            await apiDelete('/api/services/' + id);
+            showToast('Service deleted', 'info');
+            loadItems();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Dashboard</h1>
+                <div class="topbar-actions">
+                    <a href="/" target="_blank" class="btn btn-ghost btn-sm">🌐 View Site</a>
+                </div>
+            </div>
+            <div class="content-area">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-value" id="stat-pages">0</div>
+                        <div class="stat-label">Pages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value" id="stat-posts">0</div>
+                        <div class="stat-label">Blog Posts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🦷</div>
+                        <div class="stat-value" id="stat-services">0</div>
+                        <div class="stat-label">Services</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-value" id="stat-packages">0</div>
+                        <div class="stat-label">Packages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value" id="stat-testimonials">0</div>
+                        <div class="stat-label">Testimonials</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🖼️</div>
+                        <div class="stat-value" id="stat-media">0</div>
+                        <div class="stat-label">Media Files</div>
+                    </div>
+                    <div class="stat-card" style="border-color: var(--admin-info);">
+                        <div class="stat-icon">📬</div>
+                        <div class="stat-value" id="stat-forms">0</div>
+                        <div class="stat-label">New Form Submissions</div>
+                    </div>
+                    <div class="stat-card" style="border-color: var(--admin-warning);">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-value" id="stat-bookings">0</div>
+                        <div class="stat-label">Pending Bookings</div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <h2>Recent Bookings</h2><a href="bookings.html" class="btn btn-ghost btn-sm">View All</a>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-bookings">
+                                <tr>
+                                    <td colspan="3" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <h2>Recent Messages</h2><a href="forms.html" class="btn btn-ghost btn-sm">View All</a>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-forms">
+                                <tr>
+                                    <td colspan="3" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) {
+            loadStats();
+            loadRecent();
+        }
+        async function loadRecent() {
+            // Recent bookings
+            const bookings = await apiGet('/api/bookings');
+            const bTbody = document.getElementById('recent-bookings');
+            if (bookings && bookings.length) {
+                bTbody.innerHTML = bookings.slice(0, 5).map(b => `<tr><td>${b.patient_name}</td><td>${b.reason || '-'}</td><td>${statusBadge(b.status)}</td></tr>`).join('');
+            } else { bTbody.innerHTML = '<tr><td colspan="3" class="empty-state"><p>No bookings yet</p></td></tr>'; }
+            // Recent forms
+            const forms = await apiGet('/api/forms');
+            const fTbody = document.getElementById('recent-forms');
+            if (forms && forms.length) {
+                fTbody.innerHTML = forms.slice(0, 5).map(f => `<tr><td>${f.name}</td><td>${f.form_type}</td><td>${statusBadge(f.status)}</td></tr>`).join('');
+            } else { fTbody.innerHTML = '<tr><td colspan="3" class="empty-state"><p>No submissions yet</p></td></tr>'; }
+        }
+    </script>
+</body>
+
+</html>

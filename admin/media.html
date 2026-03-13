@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Library - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Media Library</h1>
+                <div class="topbar-actions"><button class="btn btn-primary"
+                        onclick="document.getElementById('fileInput').click()">+ Upload</button><input type="file"
+                        id="fileInput" accept="image/*" multiple style="display:none"
+                        onchange="uploadFiles(this.files)"></div>
+            </div>
+            <div class="content-area">
+                <div class="upload-zone" id="dropZone"
+                    ondragover="event.preventDefault();this.classList.add('dragover')"
+                    ondragleave="this.classList.remove('dragover')"
+                    ondrop="event.preventDefault();this.classList.remove('dragover');uploadFiles(event.dataTransfer.files)">
+                    <div class="icon">📁</div>
+                    <p>Drag & drop files here or click Upload</p>
+                    <p style="font-size:0.8rem;margin-top:8px;opacity:0.5;">Supports JPG, PNG, GIF, SVG (max 10MB)</p>
+                </div>
+                <div class="media-grid" id="mediaGrid" style="margin-top:24px;"></div>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        if (initAdmin()) loadMedia();
+        async function loadMedia() {
+            const items = await apiGet('/api/media');
+            const grid = document.getElementById('mediaGrid');
+            if (!items || !items.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">🖼️</div><p>No media uploaded yet</p></div>'; return; }
+            grid.innerHTML = items.map(m => `<div class="media-item">
+    <img src="${m.path}" alt="${m.original_name}" onerror="this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;font-size:2rem;\\'>📄</div>'">
+    <div class="media-actions"><button class="btn btn-danger btn-sm" onclick="deleteMedia('${m._id}')">🗑</button></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.7);padding:4px 8px;font-size:0.7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.original_name}</div>
+  </div>`).join('');
+        }
+        async function uploadFiles(files) {
+            for (const file of files) {
+                const formData = new FormData();
+                formData.append('file', file);
+                try {
+                    const res = await fetch('/api/media/upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + getToken() }, body: formData });
+                    const data = await res.json();
+                    if (res.ok) showToast('Uploaded: ' + file.name);
+                    else showToast(data.error || 'Upload failed', 'error');
+                } catch (e) { showToast('Upload failed', 'error'); }
+            }
+            loadMedia();
+        }
+        async function deleteMedia(id) { if (!confirm('Delete this file?')) return; await apiDelete('/api/media/' + id); showToast('File deleted', 'info'); loadMedia(); }
+    </script>
+</body>
+
+</html>

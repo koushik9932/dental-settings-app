@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Online - Everett Emergency Dental Care USA</title>
+    <meta name="description"
+        content="Book your appointment online 24/7 to choose a time that suits your schedule. Call ahead to save your spot or just walk right in!">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🦷</div>
+                <div class="logo-text">Emergency Dental Care USA<span>Everett, WA</span></div>
+            </a>
+            <div class="header-actions">
+                <a href="tel:4253126497" class="phone-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z" />
+                    </svg>
+                    <span>(425) 312-6497</span>
+                </a>
+                <div class="locations-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+                    </svg>
+                    <span>Locations</span>
+                    <div class="locations-dropdown">
+                        <a href="index.html">Everett, WA</a>
+                        <a href="#">Seattle, WA</a>
+                        <a href="#">Federal Way, WA</a>
+                        <a href="#">Tacoma, WA</a>
+                        <a href="#">More Locations</a>
+                    </div>
+                </div>
+                <a href="appointments.html" class="btn-book">Book</a>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileClose">✕</button>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="financing.html">Financing</a>
+        <a href="insurance-payment.html">Insurance & Payment</a>
+        <a href="what-to-expect.html">What to Expect</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="appointments.html" class="mobile-book-btn active">Book Appointment</a>
+    </nav>
+
+    <!-- BREADCRUMBS -->
+    <div class="breadcrumbs">
+        <div class="breadcrumbs-inner">
+            <a href="index.html">Locations</a>
+            <span class="separator">›</span>
+            <a href="#">Washington</a>
+            <span class="separator">›</span>
+            <a href="index.html">Everett</a>
+            <span class="separator">›</span>
+            <span class="current">Book Online</span>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" style="padding: 50px 0 40px;">
+        <div class="hero-inner">
+            <h1>Book Online</h1>
+            <p>Click the button below to load the next available appointment. Please select and request an appointment
+                time below.</p>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="section">
+        <div class="container">
+            <div class="booking-section">
+                <div class="booking-card">
+                    <p>Before your visit to Everett Emergency Dental Care USA we'll email you a link to provide or
+                        update your medical/dental history.</p>
+
+                    <details
+                        style="margin-bottom: 24px; border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden;">
+                        <summary
+                            style="padding: 16px 20px; cursor: pointer; font-weight: 600; color: var(--secondary); background: var(--bg-light);">
+                            I didn't receive the confirmation text message – what should I do?</summary>
+                        <div
+                            style="padding: 16px 20px; color: var(--text-medium); line-height: 1.7; font-size: 0.95rem;">
+                            Instructions to unblock spam messages on Android: Open the Messages app, tap your profile
+                            picture or the three-dot menu, select "Spam & blocked," then choose the conversation to
+                            unblock and tap "Unblock." This will remove the sender from the blocked list and allow
+                            messages to be delivered normally.
+                        </div>
+                    </details>
+
+                    <form>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="name" style="font-weight: 500; display: block; margin-bottom: 8px;">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required style="width: 100%; padding: 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="phone" style="font-weight: 500; display: block; margin-bottom: 8px;">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" required style="width: 100%; padding: 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="reason" style="font-weight: 500; display: block; margin-bottom: 8px;">Reason for Visit</label>
+                            <select id="reason" name="reason" style="width: 100%; padding: 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem;">
+                                <option>Select a reason...</option>
+                                <option>Emergency</option>
+                                <option>Toothache / Tooth Pain</option>
+                                <option>Chipped / Broken Tooth</option>
+                                <option>Crown Fell Off</option>
+                                <option>Filling Fell Out</option>
+                                <option>Swelling / Infection</option>
+                                <option>Teeth Cleaning</option>
+                                <option>Exam & X-rays</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 30px;">
+                            <label for="provider" style="font-weight: 500; display: block; margin-bottom: 8px;">Provider</label>
+                            <select id="provider" name="provider" style="width: 100%; padding: 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem;">
+                                <option>In-Office Appointment Booked Online</option>
+                            </select>
+                        </div>
+                        <div class="booking-actions">
+                            <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path
+                                        d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 16H5V8h14v11z" />
+                                </svg>
+                                View Available Times
+                            </button>
+                            <a href="contact-us.html" class="btn-outline"
+                                style="border-color: var(--border-color); color: var(--text-dark);">
+                                💬 Chat with a Human
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Your emergency is our emergency.</h2>
+            <p>We are here to help. Call or schedule online, and let us get you out of pain today.</p>
+            <div class="cta-buttons">
+                <a href="tel:4253126497" class="btn-primary">(425) 312-6497</a>
+                <a href="appointments.html" class="btn-outline">Book Online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-social">
+                <a href="https://www.facebook.com/everettemergencydentalcareusa/" target="_blank">📘</a>
+                <a href="https://twitter.com/EdcWashington" target="_blank">🐦</a>
+                <a href="https://www.linkedin.com/company/emergency-dental-care" target="_blank">💼</a>
+                <a href="https://goo.gl/maps/LRwahcYYvHy" target="_blank">📍</a>
+                <a href="https://www.yelp.com/biz/emergency-dental-care-usa-everett" target="_blank">⭐</a>
+            </div>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Locations</h4>
+                    <a href="index.html">Everett</a><a href="#">Seattle</a><a href="#">Federal Way</a><a
+                        href="#">Tacoma</a><a href="#">All Locations</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Patient Info</h4>
+                    <a href="appointments.html">Book Online</a><a href="financing.html">Financing</a><a
+                        href="insurance-payment.html">Insurance & Payment</a><a href="what-to-expect.html">What to
+                        Expect</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="services.html">Chipped Teeth</a><a href="services.html">Tooth Pain Relief</a><a
+                        href="services.html">Crowns</a><a href="services.html">Cavity Fillings</a><a
+                        href="services.html">Dentures</a><a href="services.html">Root Canals</a><a
+                        href="services.html">Tooth Extractions</a><a href="services.html">Wisdom Teeth</a><a
+                        href="services.html">All Services</a>
+                </div>
+                <div class="footer-col">
+                    <h4>More</h4>
+                    <a href="#">Careers</a><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Dental Care USA Franchise Services, Inc. All rights reserved.</p>
+                <div><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TEXT US WIDGET -->
+    <div class="text-us-btn" id="textUsBtn">💬 Text Us</div>
+    <div class="text-us-modal" id="textUsModal">
+        <div class="text-us-header">
+            <h3>Text Us</h3><span class="text-us-close" id="textUsClose">✕</span>
+        </div>
+        <div class="text-us-body">
+            <form>
+                <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+                <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                <div class="form-group"><textarea placeholder="How can we help?"></textarea></div>
+                <button type="submit" class="btn-send">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <p>This site uses cookies. By using this site you agree to our <a href="#">Privacy Policy</a> and <a
+                href="#">Terms of Use</a>.</p>
+        <button class="cookie-accept" id="cookieAccept">Accept</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

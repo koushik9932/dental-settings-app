@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Settings - Dental CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar"></aside>
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Site Settings</h1>
+                <div class="topbar-actions"><button class="btn btn-primary" onclick="saveAllSettings()">💾 Save All
+                        Changes</button></div>
+            </div>
+            <div class="content-area">
+                <!-- General Settings -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>General Settings</h2>
+                    </div>
+                    <div style="padding:24px;">
+                        <div class="form-group"><label>Site Name</label><input type="text" id="s_site_name"></div>
+                        <div class="form-group"><label>Tagline</label><input type="text" id="s_site_tagline"></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group"><label>Phone</label><input type="text" id="s_phone"></div>
+                            <div class="form-group"><label>Email</label><input type="text" id="s_email"></div>
+                        </div>
+                        <div class="form-group"><label>Address</label><input type="text" id="s_address"></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group"><label>Weekday Hours</label><input type="text" id="s_hours_weekday">
+                            </div>
+                            <div class="form-group"><label>Weekend Hours</label><input type="text" id="s_hours_weekend">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Settings -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>Design & Theme</h2>
+                    </div>
+                    <div style="padding:24px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group"><label>Primary Color</label>
+                                <div class="color-input"><input type="color" id="s_primary_color_picker"
+                                        onchange="document.getElementById('s_primary_color').value=this.value"
+                                        value="#ce2a3a"><input type="text" id="s_primary_color"
+                                        onchange="document.getElementById('s_primary_color_picker').value=this.value">
+                                </div>
+                            </div>
+                            <div class="form-group"><label>Secondary Color</label>
+                                <div class="color-input"><input type="color" id="s_secondary_color_picker"
+                                        onchange="document.getElementById('s_secondary_color').value=this.value"
+                                        value="#1a1f36"><input type="text" id="s_secondary_color"
+                                        onchange="document.getElementById('s_secondary_color_picker').value=this.value">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>Font Family</label><select id="s_font_family">
+                                <option value="Inter, system-ui, sans-serif">Inter</option>
+                                <option value="Roboto, system-ui, sans-serif">Roboto</option>
+                                <option value="Outfit, system-ui, sans-serif">Outfit</option>
+                                <option value="Poppins, system-ui, sans-serif">Poppins</option>
+                                <option value="Open Sans, system-ui, sans-serif">Open Sans</option>
+                                <option value="system-ui, sans-serif">System Default</option>
+                            </select></div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>Social Media Links</h2>
+                    </div>
+                    <div style="padding:24px;">
+                        <div class="form-group"><label>📘 Facebook URL</label><input type="text" id="s_facebook"></div>
+                        <div class="form-group"><label>🐦 Twitter URL</label><input type="text" id="s_twitter"></div>
+                        <div class="form-group"><label>💼 LinkedIn URL</label><input type="text" id="s_linkedin"></div>
+                        <div class="form-group"><label>⭐ Yelp URL</label><input type="text" id="s_yelp"></div>
+                        <div class="form-group"><label>📍 Google Maps URL</label><input type="text" id="s_google_maps">
+                    </div>
+                </div>
+
+                <!-- Feature Grid Section Settings -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>Homepage Feature Grid</h2>
+                    </div>
+                    <div style="padding:24px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group"><label>Grid Background Color</label>
+                                <div class="color-input">
+                                    <input type="color" id="s_feature_grid_bg_color_picker" onchange="document.getElementById('s_feature_grid_bg_color').value=this.value" value="#ff0015">
+                                    <input type="text" id="s_feature_grid_bg_color" onchange="document.getElementById('s_feature_grid_bg_color_picker').value=this.value">
+                                </div>
+                            </div>
+                            <div class="form-group"><label>Grid Text Color</label>
+                                <div class="color-input">
+                                    <input type="color" id="s_feature_grid_text_color_picker" onchange="document.getElementById('s_feature_grid_text_color').value=this.value" value="#ffffff">
+                                    <input type="text" id="s_feature_grid_text_color" onchange="document.getElementById('s_feature_grid_text_color_picker').value=this.value">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Background Image URL (Left Side)</label>
+                            <input type="text" id="s_feature_grid_image" placeholder="/uploads/your-image.jpg or https://... ">
+                        </div>
+                        
+                        <h4 style="margin: 20px 0 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">Features</h4>
+                        
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group">
+                                <label>Feature 1 Title</label>
+                                <textarea id="s_feature_1_title" rows="2" placeholder="OPEN 7 DAYS A&#10;WEEK"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 1 SVG SVG Path (d=...)</label>
+                                <input type="text" id="s_feature_1_icon">
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group">
+                                <label>Feature 2 Title</label>
+                                <textarea id="s_feature_2_title" rows="2" placeholder="WALK-INS&#10;WELCOME"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 2 SVG Path (d=...)</label>
+                                <input type="text" id="s_feature_2_icon">
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group">
+                                <label>Feature 3 Title</label>
+                                <textarea id="s_feature_3_title" rows="2" placeholder="SAME-DAY&#10;TREATMENT"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 3 SVG Path (d=...)</label>
+                                <input type="text" id="s_feature_3_icon">
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="form-group">
+                                <label>Feature 4 Title</label>
+                                <textarea id="s_feature_4_title" rows="2" placeholder="FINANCING&#10;AVAILABLE"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 4 SVG Path (d=...)</label>
+                                <input type="text" id="s_feature_4_icon">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Toggles -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>Homepage Sections</h2>
+                    </div>
+                    <div style="padding:24px;" class="section-toggles">
+                        <div class="section-toggle-item"><span>🦸 Hero Section</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_hero"><span class="toggle-track"></span></label></div>
+                        <div class="section-toggle-item"><span>✨ Feature Grid</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_feature_grid"><span class="toggle-track"></span></label></div>
+                        <div class="section-toggle-item"><span>🦷 Services Section</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_services"><span class="toggle-track"></span></label>
+                        </div>
+                        <div class="section-toggle-item"><span>💰 Bundle Banner</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_bundle_banner"><span class="toggle-track"></span></label>
+                        </div>
+                        <div class="section-toggle-item"><span>🏢 Office Tour</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_office_tour"><span class="toggle-track"></span></label>
+                        </div>
+                        <div class="section-toggle-item"><span>❓ FAQs Section</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_faqs"><span class="toggle-track"></span></label></div>
+                        <div class="section-toggle-item"><span>⭐ Reviews Section</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_reviews"><span class="toggle-track"></span></label></div>
+                        <div class="section-toggle-item"><span>📞 CTA Section</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_cta"><span class="toggle-track"></span></label></div>
+                        <div class="section-toggle-item"><span>📝 Blog Section</span><label class="toggle"><input
+                                    type="checkbox" id="s_show_blog"><span class="toggle-track"></span></label></div>
+                    </div>
+                </div>
+
+                <!-- Navigation Editor -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>Navigation Menu</h2><button class="btn btn-ghost btn-sm" onclick="addNavItem()">+ Add
+                            Item</button>
+                    </div>
+                    <div style="padding:24px;">
+                        <div class="nav-items" id="navItems"></div>
+                    </div>
+                </div>
+
+                <!-- SEO & Analytics -->
+                <div class="data-card" style="margin-bottom:24px;">
+                    <div class="data-card-header">
+                        <h2>SEO & Analytics</h2>
+                    </div>
+                    <div style="padding:24px;">
+                        <div class="form-group"><label>Google Analytics ID</label><input type="text" id="s_analytics_id"
+                                placeholder="G-XXXXXXXXXX"></div>
+                        <div class="section-toggle-item" style="margin-top:12px;"><span>Schema Markup (LocalBusiness
+                                JSON-LD)</span><label class="toggle"><input type="checkbox" id="s_schema_markup"><span
+                                    class="toggle-track"></span></label></div>
+                    </div>
+                </div>
+
+                <!-- Change Password -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h2>Change Password</h2>
+                    </div>
+                    <div style="padding:24px;">
+                        <div class="form-group"><label>Current Password</label><input type="password"
+                                id="currentPassword"></div>
+                        <div class="form-group"><label>New Password</label><input type="password" id="newPassword">
+                        </div>
+                        <button class="btn btn-warning" onclick="changePassword()">Change Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+        let navData = [];
+        if (initAdmin()) { loadSettings(); loadNav(); }
+
+        async function loadSettings() {
+            const s = await apiGet('/api/settings');
+            if (!s) return;
+            const fields = ['site_name', 'site_tagline', 'phone', 'email', 'address', 'hours_weekday', 'hours_weekend', 'primary_color', 'secondary_color', 'font_family', 'facebook', 'twitter', 'linkedin', 'yelp', 'google_maps', 'analytics_id', 'feature_grid_bg_color', 'feature_grid_text_color', 'feature_grid_image', 'feature_1_title', 'feature_1_icon', 'feature_2_title', 'feature_2_icon', 'feature_3_title', 'feature_3_icon', 'feature_4_title', 'feature_4_icon'];
+            fields.forEach(f => { const el = document.getElementById('s_' + f); if (el) el.value = s[f] || ''; });
+            // Color pickers
+            if (s.primary_color) document.getElementById('s_primary_color_picker').value = s.primary_color;
+            if (s.secondary_color) document.getElementById('s_secondary_color_picker').value = s.secondary_color;
+            if (s.feature_grid_bg_color) document.getElementById('s_feature_grid_bg_color_picker').value = s.feature_grid_bg_color;
+            if (s.feature_grid_text_color) document.getElementById('s_feature_grid_text_color_picker').value = s.feature_grid_text_color;
+            // Toggles
+            const toggles = ['show_hero', 'show_feature_grid', 'show_services', 'show_bundle_banner', 'show_office_tour', 'show_faqs', 'show_reviews', 'show_cta', 'show_blog', 'schema_markup'];
+            toggles.forEach(t => { const el = document.getElementById('s_' + t); if (el) el.checked = s[t] === '1'; });
+        }
+
+        async function loadNav() {
+            const items = await apiGet('/api/settings/navigation');
+            navData = items || [];
+            renderNav();
+        }
+
+        function renderNav() {
+            const container = document.getElementById('navItems');
+            container.innerHTML = navData.map((n, i) => `<div class="nav-item">
+    <span class="drag-handle">⠿</span>
+    <input type="text" value="${n.label}" onchange="navData[${i}].label=this.value" placeholder="Label">
+    <input type="text" value="${n.url}" onchange="navData[${i}].url=this.value" placeholder="URL">
+    <label class="toggle" style="min-width:60px;"><input type="checkbox" ${n.visible !== 0 ? 'checked' : ''} onchange="navData[${i}].visible=this.checked"><span class="toggle-track"></span></label>
+    <button class="btn btn-danger btn-sm" onclick="navData.splice(${i},1);renderNav();">✕</button>
+  </div>`).join('');
+        }
+
+        function addNavItem() {
+            navData.push({ label: 'New Link', url: '#', visible: true });
+            renderNav();
+        }
+
+        async function saveAllSettings() {
+            // Save settings
+            const fields = ['site_name', 'site_tagline', 'phone', 'email', 'address', 'hours_weekday', 'hours_weekend', 'primary_color', 'secondary_color', 'font_family', 'facebook', 'twitter', 'linkedin', 'yelp', 'google_maps', 'analytics_id', 'feature_grid_bg_color', 'feature_grid_text_color', 'feature_grid_image', 'feature_1_title', 'feature_1_icon', 'feature_2_title', 'feature_2_icon', 'feature_3_title', 'feature_3_icon', 'feature_4_title', 'feature_4_icon'];
+            const data = {};
+            fields.forEach(f => { const el = document.getElementById('s_' + f); if (el) data[f] = el.value; });
+            const toggles = ['show_hero', 'show_feature_grid', 'show_services', 'show_bundle_banner', 'show_office_tour', 'show_faqs', 'show_reviews', 'show_cta', 'show_blog', 'schema_markup'];
+            toggles.forEach(t => { const el = document.getElementById('s_' + t); if (el) data[t] = el.checked ? '1' : '0'; });
+            await apiPut('/api/settings', data);
+            // Save navigation
+            await apiPut('/api/settings/navigation', { items: navData });
+            showToast('All settings saved!');
+        }
+
+        async function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPw = document.getElementById('newPassword').value;
+            if (!current || !newPw) { showToast('Fill in both fields', 'error'); return; }
+            try {
+                const res = await fetch('/api/auth/change-password', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ currentPassword: current, newPassword: newPw }) });
+                const data = await res.json();
+                if (res.ok) { showToast('Password changed!'); document.getElementById('currentPassword').value = ''; document.getElementById('newPassword').value = ''; }
+                else showToast(data.error, 'error');
+            } catch (e) { showToast('Error changing password', 'error'); }
+        }
+    </script>
+</body>
+
+</html>
