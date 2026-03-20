@@ -45,11 +45,17 @@ app.use(express.static(__dirname, {
     index: 'index.html'
 }));
 
-app.listen(PORT, () => {
-    console.log(`\n🦷 Emergency Dental Care USA - CMS Server`);
-    console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-    console.log(`🌐 Public Site:  http://localhost:${PORT}`);
-    console.log(`🔧 Admin Panel:  http://localhost:${PORT}/admin/login.html`);
-    console.log(`📡 API Base:     http://localhost:${PORT}/api`);
-    console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`);
-});
+if (process.env.NETLIFY) {
+    // Netlify requires the app to be exported, not listened to
+    module.exports = app;
+} else {
+    app.listen(PORT, () => {
+        console.log(`\n🦷 Emergency Dental Care USA - CMS Server`);
+        console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+        console.log(`🌐 Public Site:  http://localhost:${PORT}`);
+        console.log(`🔧 Admin Panel:  http://localhost:${PORT}/admin/login.html`);
+        console.log(`📡 API Base:     http://localhost:${PORT}/api`);
+        console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`);
+    });
+}
+module.exports = app;

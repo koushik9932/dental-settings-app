@@ -1,0 +1,14 @@
+[build]
+  command = "npm install"
+  publish = "."
+  functions = "functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["firebase-key.json", "admin/**", "index.html"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/server/:splat"
+  status = 200
+  force = true
